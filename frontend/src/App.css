@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  transition: all var(--transition-speed);
+}
+
+.app-shell.theme-dark {
+  background-color: var(--bg-deep);
+  background: radial-gradient(circle at 50% 0%, rgba(30,30,36,0.5) 0%, var(--bg-deep) 70%);
+}
+
+.app-shell.theme-light {
+  background-color: #ffffff;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+}

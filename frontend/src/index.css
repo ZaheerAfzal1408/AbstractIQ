@@ -1,0 +1,146 @@
+/* 🧪 AbstractIQ Design System (Vanilla CSS Version) */
+:root {
+  /* Colors */
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --indigo-950: #020617;
+  --slate-950: #020617;
+  --red-500: #ef4444;
+
+  /* Theme Variables (Dark Mode Default) */
+  --bg-deep: #0a0a0b;
+  --bg-card: rgba(22, 22, 24, 0.7);
+  --bg-glass: rgba(26, 27, 30, 0.4);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-emerald: #10b981;
+  --accent-emerald-dim: rgba(16, 185, 129, 0.1);
+  --accent-blue: #3b82f6;
+  --border-light: rgba(255, 255, 255, 0.08);
+  --border-heavy: rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(12px);
+  --transition-speed: 0.3s;
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='light'] {
+  --bg-deep: #ffffff;
+  --bg-card: #f8fafc;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-emerald: #059669;
+  --accent-emerald-dim: rgba(5, 150, 105, 0.1);
+  --accent-blue: #1e293b;
+  --border-light: rgba(15, 23, 42, 0.08);
+  --border-heavy: rgba(15, 23, 42, 0.12);
+}
+
+/* 🎨 Global Resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 💠 Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 0px var(--accent-emerald-dim); }
+  50% { opacity: 1; box-shadow: 0 0 15px var(--accent-emerald-dim); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-pulse { animation: pulse-glow 2s infinite ease-in-out; }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* 📜 Scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: var(--border-heavy); 
+  border-radius: 99px; 
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* 🛠️ Utility Helpers (Vanilla CSS Replacements for Tailwind utilities) */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.flex-1 { flex: 1; }
+.h-screen { height: 100vh; }
+.w-screen { width: 100vw; }
+.overflow-hidden { overflow: hidden; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.z-10 { z-index: 10; }
+.z-50 { z-index: 50; }
+.z-100 { z-index: 100; }
+.hidden { display: none; }
+.cursor-pointer { cursor: pointer; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 🖋️ Markdown Content Styling */
+.prose {
+  color: var(--text-main);
+  line-height: 1.7;
+}
+.prose h1, .prose h2, .prose h3 {
+  color: var(--text-main);
+  font-weight: 600;
+  margin: 1.5em 0 0.5em;
+}
+.prose p { margin-bottom: 1em; }
+.prose ul, .prose ol { margin-bottom: 1em; padding-left: 1.25em; }
+.prose li { margin-bottom: 0.25em; }
+
+/* 🌟 Dynamic Utility Extensions (For Tailwind-like classes used in components) */
+.text-main { color: var(--text-main); }
+.text-muted { color: var(--text-muted); }
+.text-text-main { color: var(--text-main); }
+.text-text-muted { color: var(--text-muted); }
+.text-emerald-500 { color: var(--accent-emerald); }
+.text-emerald-500\/50 { color: rgba(16, 185, 129, 0.5); }
+.text-blue-400 { color: var(--accent-blue); }
+
+.text-\[0\.65rem\] { font-size: 0.65rem; }
+.text-\[0\.75rem\] { font-size: 0.75rem; }
+.text-\[0\.85rem\] { font-size: 0.85rem; }
+.font-medium { font-weight: 500; }
+.shrink-0 { flex-shrink: 0; }
+
+.opacity-50 { opacity: 0.5; }
+.opacity-60 { opacity: 0.6; }
+.opacity-80 { opacity: 0.8; }
+
+.p-1\.5 { padding: 0.375rem; }
+.rounded-lg { border-radius: 8px; }
+.transition-all { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.hover\:bg-white\/5:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+/* Animation Alias */
+.spin { animation: spin 1s linear infinite; }
+.animate-spin { animation: spin 1s linear infinite; }

@@ -1,0 +1,22 @@
+# Python dependencies
+.venv/
+__pycache__/
+*.pyc
+.env
+.rag_store/
+
+# Node dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
