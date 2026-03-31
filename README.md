@@ -43,9 +43,13 @@ cd AbstractIQ
 **2. Setup Backend**
 ```bash
 cd backend
+# Create and activate virtual environment (.venv)
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
 pip install -r requirements.txt
 # Add your GROQ_API_KEY in a .env file
-python main.py
+python -m uvicorn main:app --reload
 ```
 
 **3. Setup Frontend**
